@@ -79,6 +79,23 @@ contract P2PSVaultTest is Test {
         console.log("Fee collector after set: ", p2pSVault.feeRecipient());
     }
 
+    function test_fixH2createBuddyBet() public {
+        test_setBetInitiator();
+        test_SetPublisher();
+        test_setFeeRecipient();
+
+        vm.prank(betInitiator);
+
+        string memory text = "Trump will win the 2024 US General Elections?";
+        string memory image = "";
+        uint256 duration = 259200; // 3 days
+        address[] memory eligibleAddr = new address[](0);
+
+        uint256 betId = p2pSVault.createBuddyBet(text, image, duration, eligibleAddr);
+
+        console.log("Created bet with ID: ", betId);
+    }
+
     function test_createBuddyBet() public {
         test_setBetInitiator();
         test_SetPublisher();

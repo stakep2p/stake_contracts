@@ -124,6 +124,7 @@ contract P2PSVault {
         returns (uint256 id)
     {
         // @note the bigger the amount of your eligible buddies, the bigger the gas cost during their bet placement because of the loop. keep the participants minimal.
+        require(_eligibleAddresses.length > 1, "Eligible addresses must be atleast 2");
         uint256 betId = bets.length;
         bets.push(
             Bet(
